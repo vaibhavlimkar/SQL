@@ -1,0 +1,84 @@
+-- Basically we have 7 Constraints --
+-- 1. Not Null
+-- 2. Unique
+-- 3. Check
+-- 4. Default
+-- 6. Foreign Key
+-- 7. Primary Key
+
+
+-- Primary Key --
+
+Create Table enrollments(
+	student_id int,
+    course_id int,
+    primary key (student_id, course_id)
+);
+
+Select * from enrollments;
+
+
+-- Here we are trying to add null values in primary with combination
+Insert into enrollments values 
+(3,101),
+(4,102),
+(5,102),  -- Here we have duplicate entry which is combination of 1 and 101
+(2,Null); -- Course id can't be null
+
+
+-- Here we are trying to insert unique combination of data --
+Insert into enrollments values
+(1,101),
+(2,102),
+(2,101); -- Here we have unique data 
+
+Select * from enrollments;
+
+
+
+-- Primary and Foreign Key --
+CREATE TABLE users_fk (
+  user_id INT PRIMARY KEY,
+  name    VARCHAR(50) NOT NULL
+);
+
+
+CREATE TABLE orders_fk (
+  order_id INT PRIMARY KEY,
+  user_id  INT,
+  FOREIGN KEY (user_id) REFERENCES users_fk(user_id)
+);
+
+-- Insert Parent Records
+INSERT INTO users_fk VALUES (1,'Arjun');
+INSERT INTO users_fk VALUES (2,'Priya');
+
+
+-- Insert Child Records
+INSERT INTO orders_fk VALUES (101,1);
+INSERT INTO orders_fk VALUES (102,2);
+ 
+ Select * from users_fk;
+ Select * from orders_fk;
+-- Insert value in Parent Records
+Insert into users_fk value (3,'Vaibhav'); -- we can add more records in primary key 
+
+-- Insert valuue in Child Records
+Insert into orders_fk values (104,4); -- we can't add more records in child key
+
+-- We can delete records from Child Table because it is not associate with anyone --
+Delete from orders_fk where user_id = 1;
+
+-- We can't associate records from Parent Table becasue it is associated with Parent table 
+Delete from users_fk where user_id = 3;
+
+CREATE TABLE examples (
+    country_code CHAR(2),
+    name VARCHAR(5)
+);
+
+Drop Table examples;
+
+INSERT INTO examples (country_code, name)
+VALUES ('US', 'Maya'),
+('UK','Vaibhav');
